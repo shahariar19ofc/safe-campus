@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Verify OTP{% endblock %}{% block content %}
+<div class="auth-wrap"><div class="panel auth-card"><div class="eyebrow">EMAIL VERIFICATION</div><h2>Verify your email</h2><p>Enter the six-digit demo OTP below. It expires in 5 minutes.</p>{% if demo_otp %}<div class="demo-code">Demo OTP: <strong>{{ demo_otp }}</strong></div>{% endif %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>6-digit OTP</label><input class="form-control mb-3" name="otp" pattern="[0-9]{6}" maxlength="6" required><button class="btn btn-primary w-100">Verify</button></form></div></div>{% endblock %}

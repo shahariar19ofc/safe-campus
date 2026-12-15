@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.pyc
+safecampus.db
+private_uploads/
+.env

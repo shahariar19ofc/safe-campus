@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}SafeCampus | Your Safety, Your Voice{% endblock %}
+{% block content %}
+<section class="hero p-4 p-lg-5 rounded-4">
+<div class="row align-items-center"><div class="col-lg-7">
+<span class="pill">STUDENT DIGITAL SAFETY PORTAL</span><h1 class="display-4 fw-bold mt-3">Your safety.<br><span class="accent">Your voice.</span></h1>
+<p class="lead mt-3">A confidential, secure way for students to report cyberbullying, online harassment, phishing scams and digital abuse.</p>
+<div class="d-flex gap-2 flex-wrap mt-4"><a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Create Account</a><a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Sign In</a></div>
+<div class="small mt-3 opacity-75">Protecting students through privacy, security and trusted reporting.</div>
+</div><div class="col-lg-5 mt-4 mt-lg-0"><div class="hero-art"><div class="shield">🛡️</div><div class="floating f1">🔒 Secure</div><div class="floating f2">💬 Confidential</div><div class="floating f3">✓ Protected</div></div></div></div>
+</section>
+<div class="row g-3 mt-3">
+<div class="col-md-4"><div class="feature"><div class="feature-icon">🔐</div><h5>Privacy First</h5><p>Your reports are accessible only to authorized administrators.</p></div></div>
+<div class="col-md-4"><div class="feature"><div class="feature-icon">🧭</div><h5>Track Your Report</h5><p>Use a unique tracking ID to follow the progress of your complaint.</p></div></div>
+<div class="col-md-4"><div class="feature"><div class="feature-icon">🧾</div><h5>Evidence Integrity</h5><p>Uploaded evidence receives a SHA-256 hash for integrity checks.</p></div></div>
+</div>
+<section class="mt-4 panel p-4"><h3>Need to report a digital safety concern?</h3><p class="mb-0">Create an account to submit a confidential report. If you are in immediate danger, contact your campus authority or local emergency services.</p></section>
+{% endblock %}

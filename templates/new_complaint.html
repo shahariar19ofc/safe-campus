@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Submit Complaint{% endblock %}{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><div class="panel p-4"><div class="eyebrow">CONFIDENTIAL REPORT</div><h2>Tell us what happened</h2><p class="muted">Share only information needed to understand the incident. Reports are visible to authorized admins.</p>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Category</label><select class="form-select mb-3" name="category" required><option value="">Choose a category</option>{% for c in ['Cyberbullying','Online Harassment','Phishing/Scam','Fake Account','Identity Theft','Other'] %}<option>{{ c }}</option>{% endfor %}</select>
+<label>Complaint title</label><input class="form-control mb-3" name="title" minlength="4" maxlength="120" required placeholder="Short summary of the issue">
+<label>Description</label><textarea class="form-control mb-3" name="description" minlength="20" rows="5" required placeholder="Describe what happened, when, and relevant context."></textarea>
+<label>Evidence file (optional, max 8 MB)</label><input class="form-control mb-3" type="file" name="evidence" accept=".png,.jpg,.jpeg,.pdf,.txt,.doc,.docx">
+<div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="anonymous" id="anonymous"><label class="form-check-label" for="anonymous">Request anonymous handling (your account is still used for tracking)</label></div>
+<button class="btn btn-primary">Submit Securely</button> <a class="btn btn-outline-secondary" href="{{ url_for('student_dashboard') }}">Cancel</a></form></div></div></div>{% endblock %}
